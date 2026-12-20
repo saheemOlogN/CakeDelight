@@ -1,0 +1,227 @@
+header { position:relative; z-index:2 }
+.bar, .brand, nav, .actions, .button, .contact, .browse, .controls { display:flex; align-items:center }
+.bar { justify-content:space-between; padding-block:21px }
+nav { gap:clamp(18px,2.4vw,46px); margin-right:0 }
+nav a { position:relative; padding-block:12px }
+nav a[aria-current], nav a:hover, .browse:hover, .collection a:hover { color:var(--blue) }
+nav a[aria-current]::after { content:''; position:absolute; inset:auto 15% 3px; height:2px; background:currentColor }
+.toggle { display:none }
+.button,.contact,.browse { gap:10px; font-weight:650; justify-content:center }
+.button,.contact { border-radius:40px; padding:0 30px; min-height:54px; color:white; background:var(--blue); width:fit-content; transition:background .22s,color .22s }
+.contact { min-height:45px; padding:0 22px; color:var(--blue); border:1.5px solid; background:white }
+.contact:hover,.button:hover { background:var(--ink); color:white }
+.banner,#custom { background:var(--sky); overflow:hidden; position:relative }
+.stage { position:relative; height:clamp(540px,45vw,690px); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:0 0 12px 2% }
+.copy,.controls { z-index:1; position:relative }
+h1 { font-size:clamp(65px,6.25vw,96px) }
+em { color:var(--blue); font-weight:475 }
+h1 svg,.caption svg { fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round }
+h1 svg { width:.79em; stroke-width:4; color:#4586db; margin-left:.13em; transform:rotate(10deg) }
+.copy p { max-width:min(35vw,480px); margin:22px 0 30px }
+.actions { gap:32px }
+.browse { min-height:44px }
+.product { position:absolute; height:100%; aspect-ratio:1; left:74%; transform:translateX(-50%); top:0 }
+.product img { position:absolute; inset:0; width:100%; opacity:0; transition:opacity .8s; mask-image:linear-gradient(90deg,transparent,#000 10%,#000 89%,transparent) }
+.product .active { opacity:1 }
+.caption { position:absolute; top:10%; right:-1%; transform:rotate(8deg); font:600 clamp(23px,2vw,32px) Caveat,cursive; color:#184886 }
+.caption svg { position:absolute; top:110%; right:20%; width:3em; stroke-width:2.5 }
+.controls { margin-top:clamp(30px,3.3vw,60px) }
+.controls button { width:42px; height:42px; border:1px solid #7299c6; border-radius:50% }
+.controls button:hover { background:white }
+.controls .dot { width:24px; border:0 }
+.dot:before { content:''; width:8px; height:8px; background:#668ab4; border-radius:50% }
+.dot[aria-pressed=true]:before { background:var(--blue); width:11px; height:11px }
+#menu { text-align:center; padding:clamp(48px,4.4vw,74px) 0 80px }
+#menu p { margin:14px auto 36px; font-size:16px }
+.collection { display:grid; grid-template-columns:repeat(6,1fr); gap:2vw }
+.collection a { font-weight:650; font-size:clamp(15px,1.3vw,20px) }
+.collection svg { vertical-align:middle }
+.collection img { display:block; width:100%; border-radius:50%; margin-bottom:16px; transition:transform .25s; aspect-ratio:1 }
+.collection a:hover img { transform:translateY(-5px) }
+.custom { display:flex; align-items:center; justify-content:center; gap:7% }
+.custom img { width:43%; mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent) }
+.custom div { max-width:490px; padding:44px 0 }
+.custom p { margin:18px 0 26px }
+@media(max-width:1100px) {
+  .wrap { width:91% }
+  .stage { padding-left:0 }
+  .product { height:auto; width:55%; top:50%; transform:translate(-50%,-50%); mask-image:linear-gradient(transparent,black 8%,black 93%,transparent) }
+  .caption { right:6%; top:7%; font-size:22px }
+  .copy p { max-width:40vw }
+  .collection { grid-template-columns:repeat(3,1fr); gap:32px 5vw }
+  .actions { gap:20px }
+  .button { padding-inline:22px }
+  nav { margin:0 }
+}
+@media(max-width:850px) {
+  .bar { padding-block:14px }
+  .toggle { display:grid; order:3; width:40px; height:44px; margin-left:8px }
+  nav { display:none; position:absolute; top:100%; left:0; width:100%; background:white; padding:10px 0 26px }
+  nav.open { display:flex; flex-direction:column; gap:10px }
+  .contact { margin-left:auto; min-height:40px; font-size:14px; padding:0 14px; gap:6px }
+  h1 { font-size:7.2vw }
+  .stage { height:465px }
+  .actions { font-size:14px }
+  .caption { top:5% }
+}
+@media(max-width:720px) {
+  .stage { height:auto; align-items:center; text-align:center; padding:36px 0 40px }
+  h1 { font-size:clamp(46px,11.8vw,66px) }
+  h1 svg { position:absolute; margin-top:.2em; width:.6em }
+  .copy p { max-width:365px; margin:14px auto 19px; font-size:15px; line-height:1.55 }
+  .product { position:relative; width:min(98vw,425px); left:auto; top:auto; transform:none; margin-top:12px }
+  .caption { top:5%; right:5%; font-size:clamp(16px,4.8vw,20px) }
+  .caption svg { width:2.1em }
+  .actions { justify-content:center; gap:22px }
+  .button { min-height:46px; padding-inline:18px; gap:7px }
+  .browse { gap:6px }
+  .controls { margin-top:-12px }
+  .controls .dot { width:25px }
+  .collection { grid-template-columns:repeat(2,1fr) }
+  .custom { flex-direction:column-reverse; text-align:center }
+  .custom div { padding:42px 0 0 }
+  .custom img { width:min(100%,380px); mask-image:linear-gradient(transparent,black 7%) }
+  .custom .button { margin:auto }
+}
+@media(max-width:440px) {
+  .contact { padding:0 11px; font-size:13px }
+  .toggle { margin-left:2px; width:34px }
+}
+@media(max-width:370px) {
+  .contact svg,.collection svg { display:none }
+  .actions { gap:13px }
+  .button { padding-inline:14px }
+}
+
+.brand { width:154px; height:80px; overflow:hidden; justify-content:center }
+.brand img { width:142px; flex:none }
+.bar { padding-block:8px }
+.icing { height:clamp(35px,4vw,56px); background:url('./icing.svg') center top / clamp(310px,34vw,500px) 100% repeat-x; margin-top:-1px }
+.gallery,.faq { text-align:center; padding:64px 0 76px }
+.gallery p,.faq p { margin:16px auto 26px; font-size:17px }
+.filters { display:flex; align-items:center; justify-content:center; gap:10px }
+.filters { margin:26px auto 10px; flex-wrap:wrap }
+.filters button { padding:0 20px; min-height:44px; border-radius:28px; font-weight:600 }
+.filters button:hover { background:var(--sky) }
+.filters button[aria-pressed=true] { background:var(--blue); color:white }
+
+.photos button:hover { color:var(--blue) }
+.gallery small { color:#465e82; font-size:14px }
+dialog { color:inherit; border:0; border-radius:16px; padding:0; width:min(90vw,64vh,560px); overflow:auto }
+body:has(dialog[open]) { overflow:hidden }
+dialog::backdrop { background:#071f45ad }
+dialog img { display:block; width:100%; aspect-ratio:1 }
+.close { position:absolute; top:12px; right:12px; background:white; width:44px; height:44px; border-radius:50% }
+dialog h3 { margin:18px 0; font-weight:650 }
+dialog .button,.faq .button { margin:0 auto 24px }
+.faq { border-top:1px solid #c9dbf0; max-width:760px; padding-bottom:42px }
+.faq details { text-align:left; border-bottom:1px solid #c9dbf0 }
+summary { cursor:pointer; font-size:18px; font-weight:650; padding:20px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px }
+summary::-webkit-details-marker { display:none }
+summary:after { content:''; width:9px; height:9px; flex:none; border:solid var(--blue); border-width:0 2px 2px 0; transform:rotate(45deg); margin-right:8px }
+details[open] summary:after { transform:rotate(225deg) }
+.faq details p { margin-top:0 }
+.faq .button { margin-top:36px }
+@media(max-width:850px) {
+  .brand { width:125px; height:64px }
+  .brand img { width:116px }
+  .gallery,.faq { padding:42px 0 }
+  .filters { gap:4px }
+  .filters button { padding-inline:12px; font-size:14px }
+  .gallery p,.faq p,summary { font-size:16px }
+}
+@media(max-width:480px) {
+  .filters { gap:0 }
+  .filters button { min-width:44px; padding-inline:1.7vw; font-size:clamp(12px,3.4vw,15px) }
+  .brand { width:108px; height:56px }
+  .brand img { width:102px }
+}
+
+
+
+.galleryBand { background:#f3f9ff url('./sprinkles.svg') }
+.photos .cakeCard { gap:0; background:white; border-radius:16px; overflow:hidden; box-shadow:0 5px 18px #163e7311; transition:transform .25s,box-shadow .25s; grid-template-columns:100%; grid-template-rows:auto 1fr }
+@media(hover:hover) {
+  .photos .cakeCard:hover { transform:translateY(-4px); box-shadow:0 10px 24px #163e731e }
+}
+.viewer { overflow:hidden; touch-action:pan-y pinch-zoom; background:var(--sky) }
+.close { z-index:1 }
+.viewerNav { display:flex; justify-content:space-between; align-items:center; padding:18px; gap:8px }
+.viewerNav button { height:44px; width:44px; flex:none; border-radius:50%; color:var(--blue); background:var(--sky) }
+.viewerNav button:hover,.close:hover { background:var(--blue); color:white }
+.viewerNav h3 { margin:0 0 3px; font-size:clamp(19px,4vw,26px) }
+@media(prefers-reduced-motion:no-preference) {
+  .viewer img { animation:enter .32s ease-out }
+  @keyframes enter { from { opacity:.45; transform:translateX(var(--shift)) } }
+}
+.signature { display:block; font:600 34px Caveat,cursive; color:var(--blue); margin-top:20px }
+footer { color:white; background:#102e5c; padding:56px 0 0 }
+.footerGrid { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:32px; padding-bottom:42px }
+.footerName { font:italic 550 38px 'Fraunces Variable',serif; letter-spacing:-.03em }
+footer p { color:#c5defc; font-size:16px; margin-top:8px }
+footer h3 { margin:6px 0 12px; font-size:19px }
+footer a:not(.footerName) { display:flex; align-items:center; gap:10px; color:#e2efff; width:fit-content; min-height:36px }
+footer a:hover { text-decoration:underline; text-underline-offset:4px }
+footer a:focus-visible { outline-color:white }
+footer svg { font-size:20px }
+.copyright { border-top:1px solid #41628d; display:flex; align-items:center; justify-content:space-between; color:#c5defc; padding:20px 62px 20px 0; font-size:14px }
+.whatsapp { display:grid; place-items:center; position:fixed; bottom:max(22px,env(safe-area-inset-bottom)); right:clamp(16px,2vw,36px); width:58px; height:58px; background:#087d51; color:white; border-radius:50%; font-size:33px; z-index:3; box-shadow:0 5px 16px #10385c38; transition:transform .25s }
+.whatsapp:hover { transform:translateY(-3px); background:#056641 }
+@media(max-width:950px) {
+ .footerGrid { grid-template-columns:1.2fr .8fr 1fr; gap:18px }
+}
+@media(max-width:720px) {
+ .footerGrid { grid-template-columns:minmax(0,1fr); gap:30px }
+ .footerGrid { padding-bottom:32px }
+ footer { padding-top:38px }
+ footer a:not(.footerName) { min-height:42px }
+ .copyright { font-size:12px; gap:8px; padding-right:54px; flex-wrap:wrap }
+ .whatsapp { width:48px; height:48px; font-size:28px; right:12px; bottom:max(14px,env(safe-area-inset-bottom)) }
+ .photos .cakeCard { border-radius:12px }
+ .viewerNav { padding:14px 10px }
+ dialog .button { font-size:14px }
+}
+
+.story { max-width:720px; text-align:center; padding:clamp(44px,5vw,76px) 0 }
+.story p { margin-top:18px; text-wrap:balance }
+.carousel { position:relative; --gap:22px; --columns:4 }
+.photos { overflow:hidden; padding:20px 0 }
+.cakeTrack { display:flex; margin-left:calc(-1 * var(--gap)); touch-action:pan-y pinch-zoom }
+.cakeSlide { flex:0 0 calc(100% / var(--columns)); min-width:0; padding-left:var(--gap) }
+.photos .cakeCard { width:100%; height:100%; font-size:clamp(16px,1.25vw,19px); font-weight:600 }
+.cakeCard:focus-visible { outline-offset:-4px }
+.cakeCard img { width:100%; aspect-ratio:1 }
+.cakeCard span { padding:16px 8px; text-wrap:balance }
+.carousel small { display:block; line-height:20px; font-variant-numeric:tabular-nums; font-weight:600 }
+.rowArrow {
+  position:absolute;
+  z-index:1;
+  top:calc(50% - 10px);
+  transform:translateY(-50%);
+  background:white;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid #98b8e3;
+  color:var(--blue);
+  box-shadow:0 3px 10px #163e7314;
+}
+.rowArrow.previous { right:calc(100% + 14px) }
+.rowArrow.next { left:calc(100% + 14px) }
+@media(hover:hover) {
+  .rowArrow:hover { background:var(--blue); color:white }
+}
+@media(max-width:1100px) {
+  .carousel { margin-inline:26px }
+}
+@media(max-width:960px) {
+  .carousel { --columns:3; --gap:16px; margin-inline:34px }
+}
+@media(max-width:650px) {
+  .carousel { --columns:2; --gap:12px; margin-inline:12px }
+  .rowArrow { width:44px; height:44px }
+  .rowArrow.previous { left:-22px; right:auto }
+  .rowArrow.next { right:-22px; left:auto }
+  .photos .cakeCard { font-size:15px }
+  .cakeCard span { padding:14px 6px }
+}
